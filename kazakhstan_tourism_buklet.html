@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақстанның Туристік-Экономикалық Мүмкіндіктері</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9922A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E4C0;
+    --dark: #0D0D0D;
+    --dark-2: #1A1410;
+    --dark-3: #2A2018;
+    --cream: #FAF6EE;
+    --cream-2: #F0E8D8;
+    --text-main: #1C1208;
+    --text-muted: #6B5A3A;
+    --sky: #2B5F8E;
+    --mountain: #3D5A3E;
+    --steppe: #8B7355;
+    --red: #A63228;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--dark-2);
+  }
+
+  .cover-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(201,146,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(43,95,142,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 10%, rgba(61,90,62,0.12) 0%, transparent 60%);
+  }
+
+  /* Geometric pattern overlay */
+  .cover-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg, transparent, transparent 40px, rgba(201,146,42,0.03) 40px, rgba(201,146,42,0.03) 41px),
+      repeating-linear-gradient(-60deg, transparent, transparent 40px, rgba(201,146,42,0.03) 40px, rgba(201,146,42,0.03) 41px);
+    animation: patternDrift 30s linear infinite;
+  }
+  @keyframes patternDrift { from{background-position:0 0} to{background-position:80px 80px} }
+
+  /* Ornamental corners */
+  .corner {
+    position: absolute;
+    width: 120px; height: 120px;
+    border: 2px solid var(--gold);
+    opacity: 0.5;
+    animation: fadeIn 1.5s ease both;
+  }
+  .corner::before, .corner::after {
+    content:''; position:absolute;
+    background: var(--gold);
+  }
+  .corner.tl { top:24px; left:24px; border-right:none; border-bottom:none; }
+  .corner.tr { top:24px; right:24px; border-left:none; border-bottom:none; }
+  .corner.bl { bottom:24px; left:24px; border-right:none; border-top:none; }
+  .corner.br { bottom:24px; right:24px; border-left:none; border-top:none; }
+
+  .cover-content {
+    position: relative;
+    text-align: center;
+    padding: 60px 40px;
+    animation: fadeInUp 1.2s ease both;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    text-shadow: 0 4px 40px rgba(201,146,42,0.3);
+    margin-bottom: 8px;
+  }
+
+  .cover-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), #9A6E1A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-divider {
+    display: flex; align-items: center; gap: 16px;
+    justify-content: center;
+    margin: 28px auto;
+  }
+  .cover-divider::before, .cover-divider::after {
+    content:''; flex:1; max-width:120px;
+    height:1px; background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .cover-divider::after { background:linear-gradient(90deg,var(--gold),transparent); }
+  .diamond { width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
+
+  .cover-subtitle {
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 300;
+    color: var(--cream-2);
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .cover-meta {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    margin-top: 48px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(201,146,42,0.2);
+    padding-top: 28px;
+  }
+
+  .cover-meta-item strong { color: var(--gold-light); display:block; margin-bottom:4px; font-size:11px; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:3px;
+    text-transform: uppercase; color: var(--gold); opacity:0.7;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint svg { animation: arrowDrop 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+  @keyframes arrowDrop { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 0; position:relative; }
+
+  .section-inner { max-width: 1100px; margin:0 auto; padding:0 40px; }
+
+  /* ── INTRO ── */
+  .intro { background: var(--cream); color: var(--text-main); }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family:'Montserrat',sans-serif;
+    font-size:9px; letter-spacing:5px; text-transform:uppercase;
+    color: var(--gold); margin-bottom:16px;
+  }
+
+  .intro h2 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(32px,5vw,52px);
+    font-weight:700; line-height:1.1;
+    color: var(--text-main);
+    margin-bottom:24px;
+  }
+
+  .intro h2 em { color:var(--gold); font-style:italic; }
+
+  .intro p {
+    font-size:18px; line-height:1.9; color:var(--text-muted);
+    font-weight:300; margin-bottom:16px;
+  }
+
+  .stat-row {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:24px; margin-top:40px;
+  }
+
+  .stat-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(201,146,42,0.3);
+    padding:24px 20px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .stat-card::before {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  }
+  .stat-num {
+    font-family:'Playfair Display',serif;
+    font-size:36px; font-weight:900;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    display:block;
+  }
+  .stat-label {
+    font-family:'Montserrat',sans-serif;
+    font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--text-muted); margin-top:8px;
+  }
+
+  /* Collage visual block */
+  .collage-visual {
+    position:relative; height:500px;
+  }
+  .vis-card {
+    position:absolute;
+    border: 3px solid var(--cream);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow:hidden; border-radius:2px;
+    display:flex; align-items:flex-end;
+    transition: transform 0.4s ease;
+  }
+  .vis-card:hover { transform:scale(1.03) rotate(0deg) !important; z-index:10; }
+  .vis-card-label {
+    background: linear-gradient(0deg,rgba(0,0,0,0.8),transparent);
+    width:100%; padding:12px;
+    font-family:'Montserrat',sans-serif;
+    font-size:9px; letter-spacing:3px; text-transform:uppercase; color:#fff;
+  }
+
+  /* ── DESTINATIONS ── */
+  .destinations { background:var(--dark-2); }
+
+  .destinations h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,4vw,48px); text-align:center;
+    margin-bottom:8px; color:var(--cream);
+  }
+  .destinations h2 em { color:var(--gold); font-style:italic; }
+
+  .dest-lead {
+    text-align:center; font-size:16px; color:var(--text-muted);
+    font-style:italic; margin-bottom:60px;
+    font-family:'Cormorant Garamond',serif;
+  }
+
+  .dest-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:2px;
+  }
+
+  .dest-card {
+    position:relative; overflow:hidden; cursor:pointer;
+    aspect-ratio:3/4;
+    background:var(--dark-3);
+  }
+  .dest-card.wide { grid-column: span 2; aspect-ratio:16/9; }
+
+  .dest-bg {
+    position:absolute; inset:0;
+    transition: transform 0.6s ease;
+  }
+  .dest-card:hover .dest-bg { transform:scale(1.08); }
+
+  .dest-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(0deg,rgba(10,7,3,0.85) 0%,rgba(10,7,3,0.1) 60%,transparent 100%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:32px 28px;
+    transition: background 0.4s ease;
+  }
+  .dest-card:hover .dest-overlay {
+    background:linear-gradient(0deg,rgba(10,7,3,0.9) 0%,rgba(201,146,42,0.08) 60%,transparent 100%);
+  }
+
+  .dest-tag {
+    font-family:'Montserrat',sans-serif;
+    font-size:8px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold-light); margin-bottom:8px;
+  }
+  .dest-name {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(22px,3vw,32px); font-weight:700;
+    color:var(--cream); line-height:1.2; margin-bottom:10px;
+  }
+  .dest-desc {
+    font-size:14px; line-height:1.7;
+    color:rgba(250,246,238,0.75);
+    max-width:320px;
+    transform:translateY(8px); opacity:0;
+    transition:all 0.4s ease;
+  }
+  .dest-card:hover .dest-desc { transform:translateY(0); opacity:1; }
+
+  .dest-econ {
+    margin-top:12px;
+    display:flex; gap:12px; flex-wrap:wrap;
+    transform:translateY(8px); opacity:0;
+    transition:all 0.4s ease 0.05s;
+  }
+  .dest-card:hover .dest-econ { transform:translateY(0); opacity:1; }
+  .econ-tag {
+    font-family:'Montserrat',sans-serif;
+    font-size:8px; letter-spacing:2px; text-transform:uppercase;
+    border:1px solid rgba(201,146,42,0.5); color:var(--gold-light);
+    padding:4px 10px;
+  }
+
+  /* ── ECONOMY SECTION ── */
+  .economy { background:var(--cream); color:var(--text-main); }
+
+  .economy h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,4vw,48px);
+    margin-bottom:12px; color:var(--text-main);
+    text-align:center;
+  }
+  .economy h2 em { color:var(--gold); font-style:italic; }
+
+  .econ-intro {
+    text-align:center; font-size:17px; color:var(--text-muted);
+    font-style:italic; margin-bottom:60px; max-width:640px; margin-left:auto; margin-right:auto;
+  }
+
+  .econ-grid {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:32px;
+    margin-bottom:48px;
+  }
+
+  .econ-block {
+    border:1px solid rgba(201,146,42,0.25);
+    padding:40px 36px; position:relative;
+    background:var(--cream-2);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .econ-block:hover {
+    border-color:var(--gold);
+    box-shadow:0 8px 40px rgba(201,146,42,0.12);
+  }
+  .econ-block-num {
+    position:absolute; top:-20px; left:32px;
+    font-family:'Playfair Display',serif;
+    font-size:72px; font-weight:900; line-height:1;
+    color:var(--gold-pale); z-index:0;
+    user-select:none;
+  }
+  .econ-block-icon { font-size:32px; margin-bottom:16px; position:relative; z-index:1; }
+  .econ-block h3 {
+    font-family:'Playfair Display',serif;
+    font-size:22px; margin-bottom:12px;
+    color:var(--text-main); position:relative; z-index:1;
+  }
+  .econ-block p {
+    font-size:16px; line-height:1.8; color:var(--text-muted);
+    font-weight:300; position:relative; z-index:1;
+  }
+
+  .econ-highlight {
+    background:var(--dark-2);
+    padding:48px; display:grid; grid-template-columns:1fr 1fr; gap:48px;
+    align-items:center; border:1px solid rgba(201,146,42,0.2);
+  }
+
+  .econ-highlight h3 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(22px,3vw,32px); color:var(--cream);
+    margin-bottom:20px; line-height:1.3;
+  }
+  .econ-highlight h3 em { color:var(--gold); }
+  .econ-highlight p { font-size:16px; line-height:1.9; color:rgba(250,246,238,0.7); }
+
+  .econ-stats-col { display:flex; flex-direction:column; gap:24px; }
+  .econ-stat-row {
+    display:flex; align-items:center; gap:20px;
+    padding-bottom:20px; border-bottom:1px solid rgba(201,146,42,0.15);
+  }
+  .econ-stat-row:last-child { border-bottom:none; padding-bottom:0; }
+  .econ-stat-icon { font-size:28px; }
+  .econ-stat-val {
+    font-family:'Playfair Display',serif; font-size:28px; font-weight:700;
+    color:var(--gold-light); display:block;
+  }
+  .econ-stat-text { font-size:13px; color:rgba(250,246,238,0.6); font-family:'Montserrat',sans-serif; letter-spacing:1px; }
+
+  /* ── SILK ROAD SECTION ── */
+  .silkroad {
+    background:linear-gradient(135deg,#0D0D0D 0%,#1A1008 50%,#0D0D0D 100%);
+    position:relative; overflow:hidden;
+  }
+  .silkroad::before {
+    content:'';position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(201,146,42,0.04) 60px,rgba(201,146,42,0.04) 61px),
+      repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(201,146,42,0.04) 60px,rgba(201,146,42,0.04) 61px);
+  }
+
+  .silkroad-inner { position:relative; }
+
+  .silkroad h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(30px,5vw,56px); text-align:center;
+    color:var(--cream); margin-bottom:8px;
+  }
+  .silkroad h2 em { color:var(--gold); font-style:italic; }
+
+  .sr-lead { text-align:center; color:var(--text-muted); font-style:italic; font-size:16px; margin-bottom:60px; }
+
+  .sr-timeline {
+    position:relative;
+    padding-left:60px;
+  }
+  .sr-timeline::before {
+    content:''; position:absolute; left:20px; top:0; bottom:0;
+    width:2px; background:linear-gradient(180deg,transparent,var(--gold) 10%,var(--gold) 90%,transparent);
+  }
+
+  .sr-item {
+    position:relative; margin-bottom:48px;
+    animation:fadeInUp 0.6s ease both;
+  }
+  .sr-item::before {
+    content:''; position:absolute; left:-48px; top:6px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--gold); border:2px solid var(--dark);
+    box-shadow:0 0 16px rgba(201,146,42,0.5);
+  }
+
+  .sr-city {
+    font-family:'Playfair Display',serif;
+    font-size:26px; color:var(--cream); margin-bottom:6px;
+  }
+  .sr-city em { color:var(--gold); font-style:italic; font-size:18px; margin-left:12px; }
+  .sr-text { font-size:16px; line-height:1.8; color:rgba(250,246,238,0.7); max-width:540px; }
+  .sr-econ { margin-top:12px; font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+
+  /* ── COLLAGE SECTION ── */
+  .collage-section { background:var(--dark-3); padding:80px 0; }
+
+  .collage-title {
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,4vw,48px); color:var(--cream);
+    margin-bottom:60px;
+  }
+  .collage-title em { color:var(--gold); font-style:italic; }
+
+  .collage-mosaic {
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap:4px;
+    max-width:1100px; margin:0 auto; padding:0 40px;
+  }
+
+  .mosaic-cell {
+    position:relative; overflow:hidden;
+    display:flex; align-items:flex-end;
+    cursor:pointer;
+  }
+  .mosaic-cell.tall { grid-row: span 2; }
+
+  .mosaic-bg {
+    position:absolute; inset:0;
+    transition:transform 0.5s ease;
+  }
+  .mosaic-cell:hover .mosaic-bg { transform:scale(1.07); }
+  .mosaic-cell:hover .mosaic-label { opacity:1; }
+
+  .mosaic-label {
+    position:relative; z-index:2;
+    background:linear-gradient(0deg,rgba(0,0,0,0.85),transparent);
+    width:100%; padding:24px 20px;
+    font-family:'Playfair Display',serif;
+    font-size:18px; color:var(--cream);
+    opacity:0.85; transition:opacity 0.3s;
+  }
+  .mosaic-label small {
+    display:block; font-family:'Montserrat',sans-serif;
+    font-size:8px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold-light); margin-top:4px;
+  }
+
+  /* ── RECOMMENDATIONS ── */
+  .recommendations { background:var(--cream); color:var(--text-main); }
+  .recommendations h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,4vw,44px); text-align:center;
+    margin-bottom:50px;
+  }
+  .recommendations h2 em { color:var(--gold); font-style:italic; }
+
+  .rec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+  .rec-card {
+    padding:36px 32px;
+    background:var(--dark-2);
+    border-bottom:3px solid transparent;
+    transition:border-color 0.3s, transform 0.3s;
+    cursor:default;
+  }
+  .rec-card:hover {
+    border-color:var(--gold);
+    transform:translateY(-4px);
+  }
+  .rec-icon { font-size:36px; margin-bottom:20px; }
+  .rec-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:20px; color:var(--cream);
+    margin-bottom:12px;
+  }
+  .rec-card p { font-size:14px; line-height:1.8; color:rgba(250,246,238,0.65); }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background:var(--dark-2);
+    padding:100px 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .conclusion::before {
+    content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle,rgba(201,146,42,0.08),transparent 70%);
+  }
+
+  .conclusion-inner { position:relative; max-width:700px; margin:0 auto; padding:0 40px; }
+
+  .conclusion h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,5vw,52px); color:var(--cream);
+    margin-bottom:24px; line-height:1.2;
+  }
+  .conclusion h2 em { color:var(--gold); font-style:italic; }
+
+  .conclusion p {
+    font-size:18px; line-height:1.9;
+    color:rgba(250,246,238,0.7); margin-bottom:16px;
+    font-weight:300;
+  }
+
+  .conclusion-badge {
+    display:inline-block;
+    border:1px solid var(--gold);
+    padding:12px 40px;
+    margin-top:32px;
+    font-family:'Montserrat',sans-serif;
+    font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--dark);
+    padding:40px;
+    border-top:1px solid rgba(201,146,42,0.2);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  footer .foot-left {
+    font-family:'Playfair Display',serif; font-size:20px; color:var(--gold);
+  }
+  footer .foot-right {
+    font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted);
+    text-align:right; line-height:1.8;
+  }
+  footer .foot-right strong { color:var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .animate { opacity:0; transform:translateY(30px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .animate.visible { opacity:1; transform:translateY(0); }
+
+  /* Responsive */
+  @media (max-width:768px) {
+    .intro-grid, .econ-grid, .econ-highlight, .rec-grid { grid-template-columns:1fr; }
+    .dest-grid { grid-template-columns:1fr; }
+    .dest-card.wide { grid-column:span 1; }
+    .collage-mosaic { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .mosaic-cell.tall { grid-row:span 1; }
+    .stat-row { grid-template-columns:repeat(2,1fr); }
+    footer { flex-direction:column; text-align:center; }
+    footer .foot-right { text-align:center; }
+    .sr-timeline { padding-left:36px; }
+  }
+
+  /* ── SVG BACKGROUNDS (CSS art) ── */
+  /* Almaty mountains */
+  .bg-almaty { background: linear-gradient(180deg, #1B3A4B 0%, #2B5F3A 35%, #4A7C59 55%, #C8B89A 70%, #E8D5A0 85%, #F5EFD5 100%); }
+  /* Charyn Canyon */
+  .bg-charyn { background: linear-gradient(180deg, #87CEEB 0%, #D2691E 30%, #A0522D 60%, #8B4513 80%, #6B3410 100%); }
+  /* Baikonur */
+  .bg-baikonur { background: linear-gradient(180deg, #0A0A2E 0%, #1A1A4A 40%, #C9922A 55%, #8B7355 70%, #6B5A3A 100%); }
+  /* Astana */
+  .bg-astana { background: linear-gradient(180deg, #87CEEB 0%, #B0C4DE 30%, #708090 50%, #2C3E50 70%, #1A2530 100%); }
+  /* Balkhash */
+  .bg-balkhash { background: linear-gradient(180deg, #87CEEB 0%, #4682B4 20%, #2E86AB 40%, #52B3B6 60%, #8FBC8F 80%, #90EE90 100%); }
+  /* Kolsai */
+  .bg-kolsai { background: linear-gradient(180deg, #2C5F2E 0%, #3D7A3F 20%, #2E86AB 40%, #4682B4 60%, #1B5E20 80%, #2C5F2E 100%); }
+  /* Turkestan */
+  .bg-turkestan { background: linear-gradient(180deg, #87CEEB 0%, #FFA07A 20%, #CD853F 40%, #8B6914 60%, #D2B48C 80%, #C8A87A 100%); }
+  /* Steppe */
+  .bg-steppe { background: linear-gradient(180deg, #87CEEB 0%, #98D4E6 20%, #8B7355 40%, #9B8860 60%, #7A6645 80%, #6B5A35 100%); }
+  /* Altai */
+  .bg-altai { background: linear-gradient(180deg, #B0C4DE 0%, #FFFFFF 20%, #4A7C59 40%, #2C5F2E 60%, #1B3A4B 80%, #0D2030 100%); }
+
+  /* Add SVG decorative elements inside cards */
+  .dest-bg svg, .mosaic-bg svg { width:100%; height:100%; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ COVER ══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-pattern"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Gold ornament top -->
+  <div style="position:absolute;top:40px;left:50%;transform:translateX(-50%);opacity:0.6;">
+    <svg width="200" height="30" viewBox="0 0 200 30">
+      <line x1="0" y1="15" x2="80" y2="15" stroke="#C9922A" stroke-width="0.5"/>
+      <polygon points="85,15 92,8 99,15 92,22" fill="none" stroke="#C9922A" stroke-width="0.5"/>
+      <line x1="100" y1="8" x2="100" y2="22" stroke="#C9922A" stroke-width="0.5"/>
+      <polygon points="101,15 108,8 115,15 108,22" fill="none" stroke="#C9922A" stroke-width="0.5"/>
+      <line x1="120" y1="15" x2="200" y2="15" stroke="#C9922A" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow">✦ Туристік-Экономикалық Зерттеу • 2024–2025 ✦</div>
+
+    <div class="cover-title">
+      ҚАЗАҚСТАН
+      <span>ҒАЖАЙЫП</span>
+    </div>
+
+    <div class="cover-divider"><div class="diamond"></div></div>
+
+    <div class="cover-subtitle">
+      Туристік-Экономикалық Мүмкіндіктердің<br>Жан-жақты Зерттеуі
+    </div>
+
+    <!-- Kazakhstan ornamental sun SVG -->
+    <svg width="80" height="80" viewBox="0 0 80 80" style="margin:0 auto 16px;display:block;opacity:0.85;">
+      <circle cx="40" cy="40" r="18" fill="none" stroke="#C9922A" stroke-width="1.5"/>
+      <circle cx="40" cy="40" r="10" fill="#C9922A" opacity="0.2"/>
+      <circle cx="40" cy="40" r="5" fill="#C9922A" opacity="0.6"/>
+      <g stroke="#C9922A" stroke-width="1">
+        <line x1="40" y1="4" x2="40" y2="15"/>
+        <line x1="40" y1="65" x2="40" y2="76"/>
+        <line x1="4" y1="40" x2="15" y2="40"/>
+        <line x1="65" y1="40" x2="76" y2="40"/>
+        <line x1="12.5" y1="12.5" x2="20" y2="20"/>
+        <line x1="60" y1="60" x2="67.5" y2="67.5"/>
+        <line x1="67.5" y1="12.5" x2="60" y2="20"/>
+        <line x1="20" y1="60" x2="12.5" y2="67.5"/>
+        <line x1="26.5" y1="6.5" x2="29" y2="15"/>
+        <line x1="51" y1="65" x2="53.5" y2="73.5"/>
+        <line x1="6.5" y1="26.5" x2="15" y2="29"/>
+        <line x1="65" y1="51" x2="73.5" y2="53.5"/>
+        <line x1="6.5" y1="53.5" x2="15" y2="51"/>
+        <line x1="65" y1="29" x2="73.5" y2="26.5"/>
+        <line x1="26.5" y1="73.5" x2="29" y2="65"/>
+        <line x1="51" y1="15" x2="53.5" y2="6.5"/>
+      </g>
+    </svg>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <strong>АВТОРЛАР</strong>
+        Есенгелді Алмат
+      </div>
+      <div class="cover-meta-item">
+        <strong>&nbsp;</strong>
+        Махан Иманғали
+      </div>
+      <div class="cover-meta-item">
+        <strong>ТОП</strong>
+        1508-23
+      </div>
+      <div class="cover-meta-item">
+        <strong>УНИВЕРСИТЕТ</strong>
+        ОҚПУ — Өзбекәлі Жәнібеков
+      </div>
+      <div class="cover-meta-item">
+        <strong>ПӘН</strong>
+        Туризм Майноры
+      </div>
+      <div class="cover-meta-item">
+        <strong>ЖҰМЫС ТҮРІ</strong>
+        БӨЖ — Студенттің өзіндік жұмысы
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Төмен қарай</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 2v12M2 8l6 6 6-6" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ INTRO ══════════════════════════════════════════ -->
+<section class="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="animate">
+        <div class="section-label">✦ Жалпы мәлімет</div>
+        <h2>Орталық Азияның<br><em>Алтын Жүрегі</em></h2>
+        <p>Қазақстан — 2 724 900 км² алып жататын, дүние жүзіндегі ең ірі жер бетіндегі мемлекет. Тянь-Шань тауларынан Ұлы даласына дейін, Каспий жағалауынан Алтай асқарларына дейін созылған бұл ел — туристік мүмкіндіктердің таусылмас қазынасы.</p>
+        <p>Ел экономикасы үшін туризм індустриясы стратегиялық маңызға ие: «Қазақстан Республикасының 2023–2029 жылдарға арналған Туристік саланы дамыту тұжырымдамасы» аясында ішкі туризм кірісін 3 есеге арттыру мақсаты қойылған.</p>
+
+        <div class="stat-row" style="margin-top:40px;">
+          <div class="stat-card">
+            <span class="stat-num">9-шы</span>
+            <div class="stat-label">Ауданы бойынша дүниежүзінде</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">14</span>
+            <div class="stat-label">Климат белдеуі</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">130+</span>
+            <div class="stat-label">Ұлт өкілі</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual collage -->
+      <div class="collage-visual animate" style="animation-delay:0.3s;">
+        <!-- Card 1: Almaty mountains -->
+        <div class="vis-card" style="width:65%;height:58%;top:0;left:5%;transform:rotate(-2deg); z-index:3;">
+          <div class="bg-almaty" style="position:absolute;inset:0;"></div>
+          <!-- Mountain SVG -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B3A4B"/><stop offset="100%" stop-color="#C8B89A"/></linearGradient></defs>
+            <rect width="300" height="200" fill="url(#g1)"/>
+            <!-- Snow cap -->
+            <polygon points="150,20 110,80 190,80" fill="white" opacity="0.9"/>
+            <polygon points="90,40 60,90 120,90" fill="white" opacity="0.7"/>
+            <polygon points="220,30 190,85 250,85" fill="white" opacity="0.75"/>
+            <!-- Mountains -->
+            <polygon points="150,20 80,130 220,130" fill="#3D5A3E" opacity="0.9"/>
+            <polygon points="90,40 20,130 160,130" fill="#2C4A30" opacity="0.8"/>
+            <polygon points="220,30 160,130 280,130" fill="#3D5A3E" opacity="0.85"/>
+            <!-- Foreground -->
+            <rect y="130" width="300" height="70" fill="#4A7C59" opacity="0.8"/>
+            <rect y="160" width="300" height="40" fill="#C8B89A" opacity="0.5"/>
+            <!-- Trees -->
+            <g fill="#2C4A30">
+              <polygon points="40,130 48,105 56,130"/>
+              <polygon points="60,130 68,108 76,130"/>
+              <polygon points="240,130 248,102 256,130"/>
+              <polygon points="260,130 268,110 276,130"/>
+            </g>
+            <!-- Sky gradient overlay -->
+            <rect width="300" height="50" fill="#87CEEB" opacity="0.3"/>
+          </svg>
+          <div class="vis-card-label">Алматы тауы</div>
+        </div>
+
+        <!-- Card 2: Charyn Canyon -->
+        <div class="vis-card" style="width:55%;height:48%;top:10%;right:0;transform:rotate(2.5deg); z-index:2;">
+          <div class="bg-charyn" style="position:absolute;inset:0;"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="60" fill="#87CEEB"/>
+            <rect y="60" width="300" height="140" fill="#A0522D"/>
+            <!-- Canyon walls -->
+            <polygon points="0,60 0,200 60,200 100,60" fill="#8B4513"/>
+            <polygon points="300,60 300,200 240,200 200,60" fill="#8B4513"/>
+            <polygon points="80,60 80,170 130,170 150,60" fill="#A0522D"/>
+            <polygon points="220,60 220,170 170,170 155,60" fill="#A0522D"/>
+            <!-- Shadows -->
+            <polygon points="60,200 100,60 80,60 50,200" fill="#6B3410" opacity="0.5"/>
+            <!-- Canyon floor -->
+            <ellipse cx="150" cy="200" rx="80" ry="20" fill="#C8A87A"/>
+            <!-- Sky details -->
+            <ellipse cx="80" cy="30" rx="30" ry="12" fill="white" opacity="0.6"/>
+            <ellipse cx="210" cy="20" rx="25" ry="10" fill="white" opacity="0.5"/>
+          </svg>
+          <div class="vis-card-label">Шарын шатқалы</div>
+        </div>
+
+        <!-- Card 3: Astana futuristic -->
+        <div class="vis-card" style="width:50%;height:42%;bottom:0;left:0;transform:rotate(1deg); z-index:4;">
+          <div class="bg-astana" style="position:absolute;inset:0;"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="120" fill="#87CEEB" opacity="0.8"/>
+            <rect y="120" width="300" height="80" fill="#2C3E50"/>
+            <!-- Baiterek tower -->
+            <rect x="143" y="40" width="14" height="110" fill="#708090"/>
+            <circle cx="150" cy="40" r="25" fill="#C9922A" opacity="0.85"/>
+            <circle cx="150" cy="40" r="15" fill="#E8B84B" opacity="0.7"/>
+            <!-- Buildings -->
+            <rect x="20" y="70" width="40" height="80" fill="#4A5568" opacity="0.9"/>
+            <rect x="30" y="60" width="20" height="90" fill="#2D3748" opacity="0.9"/>
+            <rect x="240" y="65" width="45" height="85" fill="#4A5568" opacity="0.9"/>
+            <rect x="250" y="55" width="25" height="95" fill="#2D3748" opacity="0.9"/>
+            <!-- Khan Shatyr cone -->
+            <polygon points="200,120 230,50 260,120" fill="#B8D4E8" opacity="0.7"/>
+            <!-- Windows -->
+            <g fill="#87CEEB" opacity="0.6">
+              <rect x="25" y="75" width="5" height="5"/>
+              <rect x="35" y="75" width="5" height="5"/>
+              <rect x="45" y="75" width="5" height="5"/>
+              <rect x="25" y="90" width="5" height="5"/>
+              <rect x="35" y="90" width="5" height="5"/>
+              <rect x="45" y="90" width="5" height="5"/>
+            </g>
+            <!-- Road -->
+            <rect y="170" width="300" height="30" fill="#1A2530"/>
+            <rect x="140" y="170" width="20" height="30" fill="#C9922A" opacity="0.3"/>
+          </svg>
+          <div class="vis-card-label">Астана мегаполисі</div>
+        </div>
+
+        <!-- Card 4: Steppe -->
+        <div class="vis-card" style="width:48%;height:36%;bottom:5%;right:5%;transform:rotate(-1.5deg); z-index:1;">
+          <div class="bg-steppe" style="position:absolute;inset:0;"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="80" fill="#87CEEB" opacity="0.8"/>
+            <rect y="80" width="300" height="80" fill="#9B8860"/>
+            <!-- Horizon grass -->
+            <rect y="78" width="300" height="8" fill="#8B7355"/>
+            <!-- Sun -->
+            <circle cx="240" cy="35" r="20" fill="#E8B84B" opacity="0.8"/>
+            <!-- Steppe grass details -->
+            <g stroke="#7A6645" stroke-width="1.5" opacity="0.6">
+              <line x1="20" y1="160" x2="20" y2="135"/>
+              <line x1="40" y1="160" x2="38" y2="130"/>
+              <line x1="60" y1="160" x2="62" y2="132"/>
+              <line x1="100" y1="160" x2="100" y2="128"/>
+              <line x1="180" y1="160" x2="178" y2="130"/>
+              <line x1="250" y1="160" x2="252" y2="133"/>
+            </g>
+            <!-- Clouds -->
+            <ellipse cx="80" cy="25" rx="40" ry="14" fill="white" opacity="0.7"/>
+            <ellipse cx="160" cy="15" rx="30" ry="10" fill="white" opacity="0.5"/>
+            <!-- Eagle silhouette -->
+            <path d="M140,50 Q145,45 150,50 Q155,45 160,50 L155,55 L150,52 L145,55 Z" fill="#333" opacity="0.6"/>
+          </svg>
+          <div class="vis-card-label">Ұлы дала</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ DESTINATIONS ══════════════════════════════════════════ -->
+<section class="destinations">
+  <div class="section-inner">
+    <div class="section-label" style="text-align:center;">✦ Негізгі бағыттар</div>
+    <h2>Туристік <em>Маршруттар</em></h2>
+    <p class="dest-lead">Қазақстанның ең сәнді, табиғи және тарихи бай нысандары</p>
+
+    <div class="dest-grid animate">
+      <!-- Card 1: Almaty - WIDE -->
+      <div class="dest-card wide">
+        <div class="dest-bg bg-almaty">
+          <svg style="width:100%;height:100%" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B3A4B"/><stop offset="100%" stop-color="#C8B89A"/></linearGradient></defs>
+            <rect width="700" height="300" fill="url(#ga)"/>
+            <polygon points="350,30 200,200 500,200" fill="#3D5A3E"/>
+            <polygon points="200,60 50,200 350,200" fill="#2C4A30" opacity="0.9"/>
+            <polygon points="500,50 350,200 650,200" fill="#3D5A3E" opacity="0.9"/>
+            <polygon points="350,30 320,65 380,65" fill="white" opacity="0.85"/>
+            <polygon points="200,60 175,90 225,90" fill="white" opacity="0.75"/>
+            <polygon points="500,50 475,82 525,82" fill="white" opacity="0.8"/>
+            <rect y="200" width="700" height="100" fill="#4A7C59" opacity="0.7"/>
+            <rect y="240" width="700" height="60" fill="#C8B89A" opacity="0.4"/>
+            <rect width="700" height="60" fill="#87CEEB" opacity="0.4"/>
+            <ellipse cx="120" cy="30" rx="50" ry="18" fill="white" opacity="0.5"/>
+            <ellipse cx="550" cy="20" rx="40" ry="15" fill="white" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Мегаполис & Тауды туризм</div>
+          <div class="dest-name">Алматы — Туризмнің Астанасы</div>
+          <div class="dest-desc">Тянь-Шань баурайындағы Алматы қаласы — Қазақстан туризмінің орталығы. Медеу, Шымбұлақ, Іле-Алатау ұлттық паркі, тарихи базарлар — бәрі осы жерде.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🏔️ Тау туризмі</span>
+            <span class="econ-tag">🎿 Жазғы/қысқы демалыс</span>
+            <span class="econ-tag">🏙️ MICE-туризм</span>
+            <span class="econ-tag">💰 Жыл сайын $2.3 млрд</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Charyn -->
+      <div class="dest-card">
+        <div class="dest-bg bg-charyn">
+          <svg style="width:100%;height:100%" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="100" fill="#87CEEB"/>
+            <rect y="100" width="250" height="250" fill="#A0522D"/>
+            <polygon points="0,100 0,350 80,350 130,100" fill="#8B4513"/>
+            <polygon points="250,100 250,350 170,350 120,100" fill="#8B4513"/>
+            <polygon points="90,100 90,280 140,280 160,100" fill="#A0522D"/>
+            <polygon points="160,100 160,280 110,280 95,100" fill="#CD853F" opacity="0.7"/>
+            <rect y="320" width="250" height="30" fill="#C8A87A"/>
+            <ellipse cx="70" cy="50" rx="35" ry="12" fill="white" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Табиғи мұра</div>
+          <div class="dest-name">Шарын шатқалы</div>
+          <div class="dest-desc">«Орталық Азияның Ұлы шатқалы» — 300 м тереңдіктегі керемет жер. Жылына 150 000+ турист.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🏜️ Экотуризм</span>
+            <span class="econ-tag">📸 Фото-туризм</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Baikonur -->
+      <div class="dest-card">
+        <div class="dest-bg bg-baikonur">
+          <svg style="width:100%;height:100%" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="350" fill="#0A0A2E"/>
+            <!-- Stars -->
+            <g fill="white">
+              <circle cx="30" cy="20" r="1.5" opacity="0.9"/>
+              <circle cx="80" cy="40" r="1" opacity="0.7"/>
+              <circle cx="140" cy="15" r="2" opacity="0.9"/>
+              <circle cx="200" cy="35" r="1.5" opacity="0.8"/>
+              <circle cx="50" cy="70" r="1" opacity="0.6"/>
+              <circle cx="180" cy="60" r="1" opacity="0.7"/>
+              <circle cx="220" cy="25" r="1.5" opacity="0.85"/>
+              <circle cx="100" cy="90" r="1" opacity="0.5"/>
+              <circle cx="160" cy="80" r="1.5" opacity="0.75"/>
+              <circle cx="15" cy="55" r="1" opacity="0.8"/>
+            </g>
+            <!-- Launch pad glow -->
+            <ellipse cx="125" cy="280" rx="60" ry="20" fill="#C9922A" opacity="0.3"/>
+            <!-- Rocket -->
+            <polygon points="125,100 115,250 135,250" fill="#8B8B9A"/>
+            <polygon points="125,100 120,130 130,130" fill="white" opacity="0.8"/>
+            <rect x="112" y="230" width="26" height="20" fill="#6B6B7A"/>
+            <polygon points="112,250 100,280 125,265" fill="#8B6914"/>
+            <polygon points="138,250 150,280 125,265" fill="#8B6914"/>
+            <!-- Exhaust flame -->
+            <ellipse cx="125" cy="285" rx="15" ry="25" fill="#C9922A" opacity="0.7"/>
+            <ellipse cx="125" cy="285" rx="8" ry="15" fill="#E8B84B" opacity="0.8"/>
+            <!-- Launch pad structure -->
+            <rect x="90" y="265" width="10" height="50" fill="#4A4A5A"/>
+            <rect x="150" y="265" width="10" height="50" fill="#4A4A5A"/>
+            <rect x="90" y="275" width="70" height="5" fill="#4A4A5A" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Ғарыш туризмі</div>
+          <div class="dest-name">Байқоңыр ғарыш айлағы</div>
+          <div class="dest-desc">Әлемдегі бірінші ғарыш айлағы. Ғарышкер ұшырылымдарын тікелей бақылау — бенефит тәжірибе.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🚀 Ғарыш туризмі</span>
+            <span class="econ-tag">🔭 Білім туризмі</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Astana -->
+      <div class="dest-card">
+        <div class="dest-bg bg-astana">
+          <svg style="width:100%;height:100%" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="200" fill="#87CEEB" opacity="0.9"/>
+            <rect y="200" width="250" height="150" fill="#2C3E50"/>
+            <!-- Baiterek -->
+            <rect x="118" y="60" width="14" height="200" fill="#8B9CB0"/>
+            <circle cx="125" cy="60" r="35" fill="#C9922A" opacity="0.8"/>
+            <circle cx="125" cy="60" r="22" fill="#E8B84B" opacity="0.7"/>
+            <!-- Buildings -->
+            <rect x="10" y="100" width="50" height="180" fill="#4A5568" opacity="0.9"/>
+            <rect x="20" y="80" width="30" height="200" fill="#2D3748"/>
+            <rect x="190" y="90" width="55" height="180" fill="#4A5568" opacity="0.9"/>
+            <rect x="200" y="70" width="35" height="200" fill="#2D3748"/>
+            <!-- Khan Shatyr -->
+            <polygon points="170,220 200,100 230,220" fill="#B8D4E8" opacity="0.6"/>
+            <!-- Windows -->
+            <g fill="#87CEEB" opacity="0.7" font-size="0">
+              <rect x="15" y="110" width="5" height="5"/>
+              <rect x="25" y="110" width="5" height="5"/>
+              <rect x="35" y="110" width="5" height="5"/>
+              <rect x="15" y="125" width="5" height="5"/>
+              <rect x="25" y="125" width="5" height="5"/>
+              <rect x="35" y="125" width="5" height="5"/>
+              <rect x="195" y="100" width="5" height="5"/>
+              <rect x="210" y="100" width="5" height="5"/>
+              <rect x="225" y="100" width="5" height="5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Қала & Іскерлік туризм</div>
+          <div class="dest-name">Астана — Болашақ қала</div>
+          <div class="dest-desc">Байтерек, Хан Шатыр, ЭКСПО-2017 павильоны — сәулет шедеврлері. Конгрестік туризм орталығы.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🏢 Іскерлік туризм</span>
+            <span class="econ-tag">🎡 Мәдени туризм</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Kolsai - WIDE -->
+      <div class="dest-card wide">
+        <div class="dest-bg bg-kolsai">
+          <svg style="width:100%;height:100%" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2C5F2E"/>
+                <stop offset="40%" stop-color="#4682B4"/>
+                <stop offset="100%" stop-color="#1B5E20"/>
+              </linearGradient>
+            </defs>
+            <rect width="700" height="300" fill="url(#gk)"/>
+            <!-- Mountains -->
+            <polygon points="350,20 200,150 500,150" fill="#2C5F2E" opacity="0.9"/>
+            <polygon points="150,40 0,160 300,160" fill="#1B4A1D" opacity="0.85"/>
+            <polygon points="550,30 400,160 700,160" fill="#2C5F2E" opacity="0.85"/>
+            <!-- Snow -->
+            <polygon points="350,20 330,55 370,55" fill="white" opacity="0.9"/>
+            <polygon points="150,40 133,70 167,70" fill="white" opacity="0.75"/>
+            <polygon points="550,30 533,62 567,62" fill="white" opacity="0.8"/>
+            <!-- Lake reflection -->
+            <ellipse cx="350" cy="230" rx="250" ry="60" fill="#2E86AB" opacity="0.85"/>
+            <ellipse cx="350" cy="230" rx="200" ry="45" fill="#4682B4" opacity="0.7"/>
+            <ellipse cx="350" cy="230" rx="120" ry="25" fill="#52B3B6" opacity="0.5"/>
+            <!-- Trees -->
+            <g fill="#1B4A1D">
+              <polygon points="50,160 60,130 70,160"/>
+              <polygon points="75,160 85,128 95,160"/>
+              <polygon points="620,160 630,125 640,160"/>
+              <polygon points="645,160 655,132 665,160"/>
+              <polygon points="100,160 110,135 120,160"/>
+            </g>
+            <rect y="155" width="700" height="20" fill="#2C5F2E" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Экологиялық туризм</div>
+          <div class="dest-name">Қолсай & Қайыңды көлдері</div>
+          <div class="dest-desc">Тянь-Шань бауырындағы «Тауды инжу-маржандар» — Қазақстанның ең әдемі табиғи нысандарының бірі. Таза ауа, кристалл су, ормандар — экотуризмнің үлгісі.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🌲 Экотуризм</span>
+            <span class="econ-tag">🎒 Треккинг</span>
+            <span class="econ-tag">🦅 Фауна байқауы</span>
+            <span class="econ-tag">🏕️ Кемпинг</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Turkestan -->
+      <div class="dest-card">
+        <div class="dest-bg bg-turkestan">
+          <svg style="width:100%;height:100%" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="350" fill="#D2B48C"/>
+            <rect width="250" height="80" fill="#87CEEB" opacity="0.9"/>
+            <!-- Khoja Ahmed Yasawi mausoleum -->
+            <!-- Main arch -->
+            <rect x="60" y="100" width="130" height="180" fill="#8B6914" opacity="0.9"/>
+            <ellipse cx="125" cy="100" rx="65" ry="30" fill="#9B7824" opacity="0.95"/>
+            <!-- Blue dome -->
+            <ellipse cx="125" cy="80" rx="50" ry="40" fill="#2E86AB" opacity="0.85"/>
+            <ellipse cx="125" cy="75" rx="45" ry="35" fill="#4682B4" opacity="0.7"/>
+            <circle cx="125" cy="55" r="8" fill="#C9922A"/>
+            <!-- Turquoise tiles pattern -->
+            <g fill="#52B3B6" opacity="0.5">
+              <rect x="65" y="110" width="10" height="8"/>
+              <rect x="80" y="110" width="10" height="8"/>
+              <rect x="95" y="110" width="10" height="8"/>
+              <rect x="110" y="110" width="10" height="8"/>
+              <rect x="125" y="110" width="10" height="8"/>
+              <rect x="140" y="110" width="10" height="8"/>
+              <rect x="155" y="110" width="10" height="8"/>
+              <rect x="170" y="110" width="10" height="8"/>
+            </g>
+            <!-- Arched entrance -->
+            <ellipse cx="125" cy="240" rx="25" ry="30" fill="#5C3D0A" opacity="0.8"/>
+            <rect x="100" y="240" width="50" height="60" fill="#5C3D0A" opacity="0.8"/>
+            <!-- Minarets -->
+            <rect x="55" y="120" width="12" height="100" fill="#A0804A"/>
+            <ellipse cx="61" cy="120" rx="6" ry="8" fill="#2E86AB" opacity="0.8"/>
+            <rect x="183" y="120" width="12" height="100" fill="#A0804A"/>
+            <ellipse cx="189" cy="120" rx="6" ry="8" fill="#2E86AB" opacity="0.8"/>
+            <!-- Ground -->
+            <rect y="280" width="250" height="70" fill="#C8A87A"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Тарихи & Рухани туризм</div>
+          <div class="dest-name">Түркістан — Рухани Астана</div>
+          <div class="dest-desc">Қожа Ахмет Ясауи кесенесі — ЮНЕСКО Дүниежүзілік мұра тізімінде. Ортағасырлық Жібек жолының сарқыны.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🕌 Рухани туризм</span>
+            <span class="econ-tag">🏺 Тарихи туризм</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Balkhash -->
+      <div class="dest-card">
+        <div class="dest-bg bg-balkhash">
+          <svg style="width:100%;height:100%" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="350" fill="#87CEEB"/>
+            <!-- Sky gradient -->
+            <rect width="250" height="140" fill="#B0D8F0" opacity="0.8"/>
+            <!-- Lake -->
+            <ellipse cx="125" cy="250" rx="130" ry="120" fill="#2E86AB" opacity="0.9"/>
+            <ellipse cx="125" cy="250" rx="110" ry="100" fill="#4682B4" opacity="0.8"/>
+            <ellipse cx="125" cy="250" rx="90" ry="80" fill="#52B3B6" opacity="0.7"/>
+            <!-- Western freshwater side -->
+            <ellipse cx="60" cy="250" rx="60" ry="90" fill="#4682B4" opacity="0.5"/>
+            <!-- Eastern saltwater side - slightly different tone -->
+            <ellipse cx="190" cy="250" rx="60" ry="90" fill="#2E86AB" opacity="0.6"/>
+            <!-- Dividing line (natural) -->
+            <line x1="125" y1="150" x2="125" y2="350" stroke="white" stroke-width="0.5" stroke-dasharray="5,5" opacity="0.3"/>
+            <!-- Label indicators -->
+            <text x="60" y="240" font-size="10" fill="white" opacity="0.8" text-anchor="middle">Тұщы</text>
+            <text x="190" y="240" font-size="10" fill="white" opacity="0.8" text-anchor="middle">Тұзды</text>
+            <!-- Sky reflection shimmer -->
+            <ellipse cx="125" cy="180" rx="100" ry="15" fill="white" opacity="0.15"/>
+            <!-- Shore -->
+            <rect y="330" width="250" height="20" fill="#8FBC8F" opacity="0.6"/>
+            <!-- Clouds -->
+            <ellipse cx="60" cy="40" rx="40" ry="15" fill="white" opacity="0.7"/>
+            <ellipse cx="180" cy="30" rx="35" ry="12" fill="white" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="dest-overlay">
+          <div class="dest-tag">Бірегей табиғат</div>
+          <div class="dest-name">Балқаш — Жасанды теңіз</div>
+          <div class="dest-desc">Бір жағы тұщы, екінші жағы тұзды — жер бетіндегі жалғыз көл. Балық аулау, судағы демалыс, табиғат фотографиясы.</div>
+          <div class="dest-econ">
+            <span class="econ-tag">🎣 Балық аулау</span>
+            <span class="econ-tag">⛵ Сулы туризм</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ ECONOMY ══════════════════════════════════════════ -->
+<section class="economy">
+  <div class="section-inner">
+    <div class="section-label" style="text-align:center;">✦ Экономикалық тиімділік</div>
+    <h2>Туризмнің <em>Экономикалық</em> Күші</h2>
+    <p class="econ-intro">Қазақстан туризмі — ел экономикасының серпінді дамып келе жатқан секторы</p>
+
+    <div class="econ-grid animate">
+      <div class="econ-block">
+        <div class="econ-block-num">01</div>
+        <div class="econ-block-icon">🏗️</div>
+        <h3>Инфрақұрылым дамуы</h3>
+        <p>Туристік нысандарды дамыту жергілікті экономикаға тікелей ықпал етеді: жол, қонақүй, ресторан, транспорт секторлары жедел өседі. Алматы, Астана, Түркістан қалаларында 2020–2025 жылдар аралығында 500+ жаңа қонақүй ашылды.</p>
+      </div>
+      <div class="econ-block">
+        <div class="econ-block-num">02</div>
+        <div class="econ-block-icon">💼</div>
+        <h3>Жұмыс орындарын құру</h3>
+        <p>Туризм саласы Қазақстанда 500 000+ адамды жұмыспен қамтиды. Тікелей жұмыс орындары (гид, қонақүй қызметкері, аспаз) және жанама жұмыс орындары (ауыл шаруашылығы, қолөнер) теңдей дамиды.</p>
+      </div>
+      <div class="econ-block">
+        <div class="econ-block-num">03</div>
+        <div class="econ-block-icon">🌍</div>
+        <h3>Валюта түсімі</h3>
+        <p>Халықаралық туристер Қазақстан экономикасына жыл сайын $3–4 млрд валюта әкеледі. 2025 жылға дейін бұл көрсеткішті $5 млрд-қа жеткізу мақсатты болжаланған.</p>
+      </div>
+      <div class="econ-block">
+        <div class="econ-block-num">04</div>
+        <div class="econ-block-icon">🏘️</div>
+        <h3>Ауылдық аймақтарды дамыту</h3>
+        <p>Этнотуризм және экотуризм ауылдық аймақтардың тіршілік қайнарына айналды. Шарын, Қолсай, Алтай аймақтарындағы шалғай ауылдар туризм арқылы тұрақты табыс көзіне ие болуда.</p>
+      </div>
+    </div>
+
+    <div class="econ-highlight animate">
+      <div>
+        <h3>Мемлекеттік <em>Стратегия</em> мен Болашақ</h3>
+        <p>Қазақстан Республикасының «Туризм 2029» тұжырымдамасы бойынша елге келетін туристер санын жылына 9 миллионға жеткізу, туризмнің ЖІӨ-дегі үлесін 8%-ға дейін өсіру жоспарланған. ЖЖК (жасыл жол карта) жобасы аясында 14 туристік кластер қалыптастырылады.</p>
+      </div>
+      <div class="econ-stats-col">
+        <div class="econ-stat-row">
+          <div class="econ-stat-icon">📈</div>
+          <div>
+            <span class="econ-stat-val">$3.8 млрд</span>
+            <div class="econ-stat-text">Туризм кірісі (2023)</div>
+          </div>
+        </div>
+        <div class="econ-stat-row">
+          <div class="econ-stat-icon">✈️</div>
+          <div>
+            <span class="econ-stat-val">6.7 млн</span>
+            <div class="econ-stat-text">Халықаралық турист (2023)</div>
+          </div>
+        </div>
+        <div class="econ-stat-row">
+          <div class="econ-stat-icon">🏨</div>
+          <div>
+            <span class="econ-stat-val">4 200+</span>
+            <div class="econ-stat-text">Орналасу объектілері</div>
+          </div>
+        </div>
+        <div class="econ-stat-row">
+          <div class="econ-stat-icon">🎯</div>
+          <div>
+            <span class="econ-stat-val">$8 млрд</span>
+            <div class="econ-stat-text">2029 жылғы мақсат</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ SILK ROAD ══════════════════════════════════════════ -->
+<section class="silkroad">
+  <div class="section-inner silkroad-inner">
+    <div class="section-label" style="text-align:center;">✦ Тарихи маршрут</div>
+    <h2>Ұлы <em>Жібек жолы</em></h2>
+    <p class="sr-lead">Ежелгі сауда жолының Қазақстан бойындағы мәдени-туристік бағыттары</p>
+
+    <div class="sr-timeline animate">
+      <div class="sr-item">
+        <div class="sr-city">Шымкент <em>— Оңтүстік қақпа</em></div>
+        <div class="sr-text">Ортағасырлық базарлар, Сайрам ескі қаласы, Испиджаб — дүние жүзілік маңызы бар тарихи нысандар. Жылына 2 млн+ турист.</div>
+        <div class="sr-econ">💰 Туризм кірісі: жылына ₸48 млрд • 🏛️ 3 ЮНЕСКО нысаны</div>
+      </div>
+
+      <div class="sr-item">
+        <div class="sr-city">Түркістан <em>— Рухани орталық</em></div>
+        <div class="sr-text">Қожа Ахмет Ясауи кесенесі — XIV ғасырда Тамерлан салдырған ғажайып ғимарат. Исламдық туризмнің орталығы. Жылына 1.5 млн+ зиярат етуші.</div>
+        <div class="sr-econ">💰 Туризм кірісі: жылына ₸35 млрд • 🕌 ЮНЕСКО мұрасы</div>
+      </div>
+
+      <div class="sr-item">
+        <div class="sr-city">Отырар <em>— Жоғалған қала</em></div>
+        <div class="sr-text">Орта Азиядағы ең ірі орта ғасыр қалаларының бірі. Ұлы ғалым Әл-Фараби туған жер. Археологиялық зерттеу базасы.</div>
+        <div class="sr-econ">🔍 Ғылыми туризм • 📚 Білімдік экскурсиялар</div>
+      </div>
+
+      <div class="sr-item">
+        <div class="sr-city">Тараз <em>— 2000 жылдық қала</em></div>
+        <div class="sr-text">Жамбыл облысының орталығы, ежелгі Тараз — Жібек жолындағы маңызды керуен-сарай. Қарахан мазарлары, Айша бибі кесенесі.</div>
+        <div class="sr-econ">🏺 Тарихи туризм • 🎭 Мәдени іс-шаралар</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ COLLAGE ══════════════════════════════════════════ -->
+<section class="collage-section">
+  <div class="section-label" style="text-align:center;">✦ Табиғи коллаж</div>
+  <div class="collage-title">Қазақстанның <em>Жер Бетіндегі Кереметтері</em></div>
+
+  <div class="collage-mosaic animate">
+    <!-- Cell 1: TALL - Altai -->
+    <div class="mosaic-cell tall">
+      <div class="mosaic-bg bg-altai">
+        <svg style="width:100%;height:100%" viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="580" fill="#1B3A4B"/>
+          <rect width="300" height="100" fill="#B0C4DE" opacity="0.7"/>
+          <!-- Snow peak -->
+          <polygon points="150,30 80,180 220,180" fill="white" opacity="0.95"/>
+          <polygon points="50,80 0,200 120,200" fill="white" opacity="0.75"/>
+          <polygon points="250,70 180,200 300,200" fill="white" opacity="0.8"/>
+          <!-- Mountain body -->
+          <polygon points="150,30 40,350 260,350" fill="#4A7C59"/>
+          <polygon points="50,80 0,350 140,350" fill="#2C5F2E" opacity="0.9"/>
+          <polygon points="250,70 160,350 300,350" fill="#2C5F2E" opacity="0.9"/>
+          <!-- Forest zone -->
+          <rect y="350" width="300" height="100" fill="#1B4A1D"/>
+          <!-- Pine trees -->
+          <g fill="#0D2E10">
+            <polygon points="30,350 40,300 50,350"/>
+            <polygon points="55,350 65,295 75,350"/>
+            <polygon points="80,350 90,305 100,350"/>
+            <polygon points="200,350 210,298 220,350"/>
+            <polygon points="225,350 235,303 245,350"/>
+            <polygon points="250,350 260,296 270,350"/>
+          </g>
+          <!-- River -->
+          <path d="M0,450 Q75,430 150,455 Q225,480 300,460" stroke="#4682B4" stroke-width="8" fill="none" opacity="0.7"/>
+          <path d="M0,455 Q75,438 150,462 Q225,488 300,468" stroke="#52B3B6" stroke-width="4" fill="none" opacity="0.5"/>
+          <!-- Meadow -->
+          <rect y="450" width="300" height="130" fill="#3D7A3F" opacity="0.8"/>
+          <rect y="520" width="300" height="60" fill="#4A8C4C" opacity="0.6"/>
+          <!-- Sky glow -->
+          <rect width="300" height="30" fill="#E8D5A0" opacity="0.1"/>
+        </svg>
+      </div>
+      <div class="mosaic-label">
+        Алтай таулары
+        <small>Шығыс Қазақстан • Экотуризм</small>
+      </div>
+    </div>
+
+    <!-- Cell 2: Steppe -->
+    <div class="mosaic-cell">
+      <div class="mosaic-bg bg-steppe">
+        <svg style="width:100%;height:100%" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="130" fill="#87CEEB"/>
+          <rect y="130" width="300" height="150" fill="#9B8860"/>
+          <ellipse cx="240" cy="65" rx="28" ry="28" fill="#E8B84B" opacity="0.85"/>
+          <!-- Steppe grasses -->
+          <g stroke="#7A6645" stroke-width="2" opacity="0.7">
+            <line x1="20" y1="280" x2="18" y2="210"/>
+            <line x1="45" y1="280" x2="47" y2="205"/>
+            <line x1="70" y1="280" x2="68" y2="215"/>
+            <line x1="120" y1="280" x2="122" y2="208"/>
+            <line x1="170" y1="280" x2="168" y2="212"/>
+            <line x1="220" y1="280" x2="222" y2="206"/>
+            <line x1="270" y1="280" x2="268" y2="210"/>
+          </g>
+          <!-- Yurt (Ger) silhouette -->
+          <ellipse cx="100" cy="160" rx="35" ry="15" fill="#8B6914" opacity="0.8"/>
+          <ellipse cx="100" cy="148" rx="35" ry="12" fill="#A0804A" opacity="0.9"/>
+          <polygon points="100,130 65,148 135,148" fill="#C8A87A" opacity="0.8"/>
+          <!-- Eagle -->
+          <path d="M220,80 Q228,73 236,80 Q244,73 252,80 L248,86 L236,82 L224,86 Z" fill="#333" opacity="0.7"/>
+          <!-- Clouds -->
+          <ellipse cx="80" cy="30" rx="45" ry="16" fill="white" opacity="0.7"/>
+          <ellipse cx="160" cy="20" rx="32" ry="12" fill="white" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="mosaic-label">
+        Ұлы Дала
+        <small>Этнотуризм • Қазақ мәдениеті</small>
+      </div>
+    </div>
+
+    <!-- Cell 3: Balkhash -->
+    <div class="mosaic-cell">
+      <div class="mosaic-bg bg-balkhash">
+        <svg style="width:100%;height:100%" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="280" fill="#87CEEB"/>
+          <rect y="120" width="300" height="160" fill="#2E86AB" opacity="0.8"/>
+          <rect y="130" width="150" height="150" fill="#4682B4" opacity="0.6"/>
+          <rect x="150" y="130" width="150" height="150" fill="#2E86AB" opacity="0.6"/>
+          <!-- Shimmer lines -->
+          <g stroke="white" stroke-width="0.5" opacity="0.3">
+            <line x1="0" y1="150" x2="300" y2="150"/>
+            <line x1="0" y1="170" x2="300" y2="170"/>
+            <line x1="0" y1="190" x2="300" y2="190"/>
+          </g>
+          <line x1="150" y1="120" x2="150" y2="280" stroke="white" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+          <text x="75" y="200" font-size="11" fill="white" opacity="0.7" text-anchor="middle">Тұщы су</text>
+          <text x="225" y="200" font-size="11" fill="white" opacity="0.7" text-anchor="middle">Тұзды су</text>
+          <!-- Shore birds -->
+          <g fill="#333" opacity="0.6">
+            <ellipse cx="40" cy="125" rx="8" ry="3"/>
+            <ellipse cx="65" cy="122" rx="8" ry="3"/>
+          </g>
+          <!-- Clouds -->
+          <ellipse cx="70" cy="40" rx="40" ry="14" fill="white" opacity="0.7"/>
+          <ellipse cx="200" cy="30" rx="35" ry="12" fill="white" opacity="0.6"/>
+          <!-- Sun reflection -->
+          <ellipse cx="150" cy="150" rx="30" ry="8" fill="white" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="mosaic-label">
+        Балқаш көлі
+        <small>Бірегей • Рекреациялық туризм</small>
+      </div>
+    </div>
+
+    <!-- Cell 4: Baikonur night -->
+    <div class="mosaic-cell">
+      <div class="mosaic-bg bg-baikonur">
+        <svg style="width:100%;height:100%" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="280" fill="#0A0A2E"/>
+          <g fill="white">
+            <circle cx="30" cy="20" r="1.5"/>
+            <circle cx="80" cy="40" r="1"/>
+            <circle cx="140" cy="10" r="2"/>
+            <circle cx="200" cy="35" r="1.5"/>
+            <circle cx="250" cy="15" r="1"/>
+            <circle cx="50" cy="70" r="1"/>
+            <circle cx="180" cy="60" r="1"/>
+            <circle cx="220" cy="25" r="1.5"/>
+            <circle cx="100" cy="90" r="1"/>
+            <circle cx="270" cy="50" r="1"/>
+          </g>
+          <!-- Milky way effect -->
+          <ellipse cx="150" cy="60" rx="120" ry="25" fill="white" opacity="0.04"/>
+          <!-- Rocket with launch flame -->
+          <polygon points="150,60 143,180 157,180" fill="#9A9AB0"/>
+          <polygon points="150,60 146,90 154,90" fill="white" opacity="0.8"/>
+          <rect x="140" y="165" width="20" height="15" fill="#6B6B7A"/>
+          <polygon points="140,180 128,210 150,198" fill="#8B6914"/>
+          <polygon points="160,180 172,210 150,198" fill="#8B6914"/>
+          <ellipse cx="150" cy="215" rx="12" ry="20" fill="#C9922A" opacity="0.8"/>
+          <ellipse cx="150" cy="215" rx="6" ry="12" fill="#E8B84B" opacity="0.9"/>
+          <!-- Launch pad -->
+          <rect x="120" y="205" width="8" height="40" fill="#3A3A4A"/>
+          <rect x="172" y="205" width="8" height="40" fill="#3A3A4A"/>
+          <rect x="120" y="215" width="60" height="4" fill="#3A3A4A" opacity="0.6"/>
+          <rect y="245" width="300" height="35" fill="#1A1A2E"/>
+        </svg>
+      </div>
+      <div class="mosaic-label">
+        Байқоңыр
+        <small>Ғарыш туризмі • Уникальды тәжірибе</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ RECOMMENDATIONS ══════════════════════════════════════════ -->
+<section class="recommendations">
+  <div class="section-inner">
+    <div class="section-label" style="text-align:center;">✦ Ұсыныстар</div>
+    <h2>Туризмді Дамыту <em>Ұсыныстары</em></h2>
+
+    <div class="rec-grid animate">
+      <div class="rec-card">
+        <div class="rec-icon">🌐</div>
+        <h3>Сандық трансформация</h3>
+        <p>Туристік нысандарды онлайн платформаларда ілгерілету, виртуалды тур, AR/VR технологиялары арқылы тарту. «Kazakh Tourism» мобиль қосымшасын жетілдіру.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🤝</div>
+        <h3>Халықаралық серіктестік</h3>
+        <p>Орта Азия елдерімен бірлескен туристік маршруттар — «Жібек жолы» бренді аясында Өзбекстан, Қырғызстан, Тәжікстанмен интеграция.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">👨‍🎓</div>
+        <h3>Мамандар даярлау</h3>
+        <p>Туризм саласы мамандарын сапалы дайындау: гидтер, менеджерлер, кәсіби аспаздар. Халықаралық сертификаттау бағдарламалары.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">♻️</div>
+        <h3>Тұрақты туризм</h3>
+        <p>Табиғи нысандарды қорғай отырып туризмді дамыту. Экологиялық сыйымдылықты сақтау, «жасыл» қонақүйлер стандарттарын енгізу.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🎨</div>
+        <h3>Мәдени мұраны сақтау</h3>
+        <p>Дәстүрлі қазақ өнері, қолөнері, тағамдарын туристік өнімге айналдыру. Этнографиялық ауылдар желісін дамыту.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🛫</div>
+        <h3>Тікелей рейстерді арттыру</h3>
+        <p>Негізгі туристік нарықтармен — Еуропа, Оңтүстік-Шығыс Азия, Парсы шығанағы — тікелей авиа қатынасын кеңейту. Visa-free режимін ұлғайту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ CONCLUSION ══════════════════════════════════════════ -->
+<section class="conclusion">
+  <div class="conclusion-inner animate">
+    <div class="section-label">✦ Қорытынды</div>
+
+    <!-- Ornament -->
+    <svg width="60" height="60" viewBox="0 0 60 60" style="margin:0 auto 24px;display:block;opacity:0.7;">
+      <circle cx="30" cy="30" r="25" fill="none" stroke="#C9922A" stroke-width="0.8"/>
+      <circle cx="30" cy="30" r="15" fill="none" stroke="#C9922A" stroke-width="0.5"/>
+      <circle cx="30" cy="30" r="5" fill="#C9922A" opacity="0.6"/>
+      <line x1="30" y1="5" x2="30" y2="15" stroke="#C9922A" stroke-width="1"/>
+      <line x1="30" y1="45" x2="30" y2="55" stroke="#C9922A" stroke-width="1"/>
+      <line x1="5" y1="30" x2="15" y2="30" stroke="#C9922A" stroke-width="1"/>
+      <line x1="45" y1="30" x2="55" y2="30" stroke="#C9922A" stroke-width="1"/>
+    </svg>
+
+    <h2>Қазақстан — <em>Болашақтың</em><br>Туристік Алыбы</h2>
+
+    <p>Қазақстанның туристік-экономикалық мүмкіндіктері — пайдаланылмаған байлықтың мұхиты. Тянь-Шань шыңдарынан Каспий жағалауына дейін, Жібек жолы тарихынан ғарыш технологияларына дейін — бұл ел туристерге шексіз тәжірибе ұсынады.</p>
+
+    <p>Дұрыс инвестиция, стратегиялық маркетинг және тұрақты даму принциптері ұстанған жағдайда, Қазақстан 2030 жылға қарай Орталық Азияның №1 туристік дестинациясына айналуы мүмкін.</p>
+
+    <div class="conclusion-badge">✦ Қазақстан — Мың Бет Ел ✦</div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ FOOTER ══════════════════════════════════════════ -->
+<footer>
+  <div class="foot-left">
+    ✦ ҚАЗАҚСТАН ҒАЖАЙЫП
+  </div>
+  <div class="foot-right">
+    <strong>Авторлар:</strong> Есенгелді Алмат • Махан Иманғали<br>
+    <strong>Топ:</strong> 1508-23 • <strong>Университет:</strong> ОҚПУ — Өзбекәлі Жәнібеков атындағы<br>
+    <strong>Пән:</strong> Туризм Майноры • <strong>Жұмыс түрі:</strong> БӨЖ (СӨЖ) • 2024–2025 о.ж.
+  </div>
+</footer>
+
+
+<script>
+  // Intersection Observer for animations
+  const animEls = document.querySelectorAll('.animate');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  animEls.forEach(el => obs.observe(el));
+
+  // Stagger child animations
+  document.querySelectorAll('.sr-item').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.15}s`;
+  });
+</script>
+</body>
+</html>
